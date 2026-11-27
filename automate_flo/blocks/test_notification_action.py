@@ -67,7 +67,7 @@ def test_notification_action_roundtrip():
     begin.on_complete = ns
     ns.on_positive = na
 
-    data = write_flow([begin], next_id=4)
+    data = write_flow([begin, ns, na], next_id=4)  # ALL blocks, see write_flow
     flow = parse_flow(data)
 
     na2 = flow["blocks"][0].on_complete.on_positive

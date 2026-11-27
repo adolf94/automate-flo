@@ -390,9 +390,15 @@ class FlowWriter:
 
 
 def write_flow(blocks, next_id):
-    """blocks: list of all top-level Block objects (E0.f14766Z order --
-    normally just [flow_beginning] since everything else is reachable via
-    onComplete chains, matching what a real Automate export does)."""
+    """blocks: EVERY Block object in the flow, in first-seen (depth-first)
+    order -- e.g. [begin, next, next.next, ...]. The header count and the
+    top-level object list enumerate ALL blocks: the real app rejects a
+    file whose list doesn't cover every block ("unable to import flow"),
+    even if every block is reachable from the first entry's inline
+    subtree. Blocks already written inline in an earlier entry's subtree
+    are emitted as back-references automatically (matching real
+    Automate exports, e.g. the device-verified android-auto-app-toggle
+    fixture's 5-entry list)."""
     w = ByteWriter()
     w.write_i32(MAGIC)
     w.write_i16(VERSION)
