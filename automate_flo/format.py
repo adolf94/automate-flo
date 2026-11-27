@@ -82,6 +82,7 @@ reverse-engineering notes):
   1087  HttpRequest          automate_flo/blocks/http_request.py
   1058  ExpressionDecision   automate_flo/blocks/expression_decision.py
   1276  NotificationAction   automate_flo/blocks/notification_action.py
+  1102  NotificationCancel   automate_flo/blocks/notification_cancel.py
   1288  Label                automate_flo/blocks/label.py
   1033  ClipboardSet         automate_flo/blocks/clipboard_set.py
   1032  ClipboardGet         automate_flo/blocks/clipboard_get.py
