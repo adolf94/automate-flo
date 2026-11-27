@@ -81,6 +81,7 @@ reverse-engineering notes):
   1021  BatteryLevel         automate_flo/blocks/battery_level.py
   1087  HttpRequest          automate_flo/blocks/http_request.py
   1058  ExpressionDecision   automate_flo/blocks/expression_decision.py
+  1276  NotificationAction   automate_flo/blocks/notification_action.py
   1288  Label                automate_flo/blocks/label.py
   1033  ClipboardSet         automate_flo/blocks/clipboard_set.py
   1032  ClipboardGet         automate_flo/blocks/clipboard_get.py
@@ -218,14 +219,15 @@ built entirely by hand in the app UI, independent of this library.
 
 import struct
 
-from .base import BooleanExpr, DoubleExpr, StringExpr, VariableExpr
+from .base import BooleanExpr, DoubleExpr, EqualsExpr, IntegerExpr, StringExpr, VariableExpr
 from .blocks import ALL_BLOCKS
 
 MAGIC = 0x4C41466C
 VERSION = 114
 
 REGISTRY = {cls.type_id: cls for cls in
-            ALL_BLOCKS + [StringExpr, VariableExpr, DoubleExpr, BooleanExpr]}
+            ALL_BLOCKS + [StringExpr, VariableExpr, DoubleExpr, BooleanExpr,
+                          IntegerExpr, EqualsExpr]}
 
 
 def _zz_enc(n: int) -> int:

@@ -1,4 +1,4 @@
-from .base import BooleanExpr, Block, DoubleExpr, StringExpr, VariableExpr
+from .base import Block, BooleanExpr, DoubleExpr, EqualsExpr, IntegerExpr, StringExpr, VariableExpr
 from .blocks import (
     AccessibilityButton,
     AccountGenericAdd,
@@ -112,6 +112,7 @@ from .blocks import (
     HttpRequest,
     Label,
     LogAppend,
+    NotificationAction,
     NotificationShow,
     RingtoneGet,
     RingtoneSet,
@@ -237,11 +238,14 @@ __all__ = [
     "DictionaryRemove",
     "DoubleExpr",
     "DurationPick",
+    "EqualsExpr",
     "ExpressionDecision",
     "FlowBeginning",
     "HttpRequest",
+    "IntegerExpr",
     "Label",
     "LogAppend",
+    "NotificationAction",
     "NotificationShow",
     "RingtoneGet",
     "RingtoneSet",

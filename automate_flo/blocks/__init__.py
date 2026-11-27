@@ -125,6 +125,7 @@ from .flow_beginning import FlowBeginning
 from .http_request import HttpRequest
 from .label import Label
 from .log_append import LogAppend
+from .notification_action import NotificationAction
 from .notification_show import NotificationShow
 from .ringtone_get import RingtoneGet
 from .ringtone_set import RingtoneSet
@@ -250,6 +251,7 @@ ALL_BLOCKS = [
     HttpRequest,
     Label,
     LogAppend,
+    NotificationAction,
     NotificationShow,
     RingtoneGet,
     RingtoneSet,

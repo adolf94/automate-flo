@@ -13,7 +13,7 @@ Android 17 emulator.
 
 ## Status
 
-Supports 90 of the app's 423 block types (see `Q3/g.java` in the decompiled
+Supports 125 of the app's 423 block types (see `Q3/g.java` in the decompiled
 sources for the full registry — the goal is full coverage, worked through in
 batches; see `HANDOFF.md`). Every one has a fixture (next to its block's
 source under `automate_flo/blocks/`, or in `tests/fixtures/` for the couple

@@ -19,6 +19,8 @@ TYPE_STRING_EXPR = 106      # K3.W: string literal expression wrapper
 TYPE_DOUBLE_EXPR = 104      # K3.J: double literal expression wrapper
 TYPE_VARIABLE_EXPR = 102    # I3.l: mutable-variable reference (plain UTF name)
 TYPE_BOOLEAN_EXPR = 1       # Q3.g$j: boxed java.lang.Boolean, single 0/1 byte, no length prefix
+TYPE_INTEGER_EXPR = 16      # boxed java.lang.Integer, single payload byte (see IntegerExpr)
+TYPE_EQUALS_EXPR = 122      # compiled "==" expression node, two operand objects (see EqualsExpr)
 
 
 class Block:
@@ -220,3 +222,63 @@ class BooleanExpr:
 
     def describe(self):
         return f"BooleanExpr({self.value!r})"
+
+
+class IntegerExpr:
+    """Boxed java.lang.Integer, type id 16. Observed as the wire encoding
+    of the *Proceed* option ("continuity" field) on Intermittent blocks:
+    null = the block's default proceed mode, IntegerExpr(0) = proceed
+    "Immediately" (confirmed on two independently exported real-device
+    v115 flows whose Show-notification blocks pair with a Notification
+    action, which the official docs require to be set to Immediately).
+
+    Wire shape: type id followed by a SINGLE payload byte. Only value 0
+    has been observed in the wild, so the payload is modeled as one u8
+    byte; whether other values (e.g. "When changed"=1 / "When
+    dismissed"/"When clicked" on decision blocks) encode wider ints is
+    unverified -- treat non-zero values with care."""
+    type_id = TYPE_INTEGER_EXPR
+
+    def __init__(self, value: int):
+        self.value = int(value)
+
+    def dedup_key(self):
+        return ("int", self.value)
+
+    def write_fields(self, writer):
+        writer.w.write_u8(self.value)
+
+    def read_fields(self, reader):
+        self.value = reader.r.read_u8()
+
+    def describe(self):
+        return f"IntegerExpr({self.value!r})"
+
+
+class EqualsExpr:
+    """Compiled "==" (equality) expression node, type id 122. Real-app
+    exports never serialize expression source text -- the app stores a
+    compiled tree, so e.g. `keep == "true"` is written as
+    EqualsExpr(VariableExpr("keep"), StringExpr("true")). Two operand
+    objects in write order; other operator nodes presumably have nearby
+    type ids but only 122 has been observed (comparing a variable to a
+    DoubleExpr literal in a real-device v115 export)."""
+    type_id = TYPE_EQUALS_EXPR
+
+    def __init__(self, left, right):
+        self.left = left
+        self.right = right
+
+    def dedup_key(self):
+        return ("eq", self.left, self.right)
+
+    def write_fields(self, writer):
+        writer.write_object(self.left)
+        writer.write_object(self.right)
+
+    def read_fields(self, reader):
+        self.left = reader.read_object()
+        self.right = reader.read_object()
+
+    def describe(self):
+        return f"EqualsExpr({self.left!r} == {self.right!r})"
